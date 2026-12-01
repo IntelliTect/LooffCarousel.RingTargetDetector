@@ -19,7 +19,6 @@ Firmware lives in [./sketch_esp32](./sketch_esp32).
 | LED strip 0-5 | 4, 5, 18, 19, 21, 22 |
 | Vibration sensor 0 | 16 |
 | Vibration sensor 1 | 13 |
-| Bell servo | 23 |
 | DFPlayer Mini RX (ESP32 TX) | 25 |
 | DFPlayer Mini TX (ESP32 RX) | 26 |
 | Spin sensor (active low, internal pull-up) | 32 |
