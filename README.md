@@ -4,7 +4,7 @@ An Arduino project for detecting successful tosses of carousel rings and rewardi
 ## Versions
 
 Two firmware versions are provided, select the one that matches your hardware:
-
+test
 | Folder | Target board | Notes |
 | ------ | ------------ | ----- |
 | [sketch_esp32](./sketch_esp32) | ESP32 Dev Module (`esp32:esp32:esp32`) | Supported target going forward |
