@@ -20,11 +20,9 @@ ComboFailPattern *_ComboFailPattern = new ComboFailPattern();
 CRGB leds[NUM_STRIPS][NUM_LEDS_PER_STRIP];
 #define NUM_MS_PER_FRAME 13
 
-// sensors and servo
+// sensors
 #define VIBRATION_SENSOR_0_PIN 16
 #define VIBRATION_SENSOR_1_PIN 13
-// gpio 15 is a strapping pin on the esp32, gpio 23 is a safe servo output
-#define SERVO_ARDUINO_PIN 23
 
 uint_fast16_t _vibSensorCheckFrequency = 2;
 uint8_t _vibReading = 0;
@@ -119,9 +117,6 @@ void setup() {
   } else {
     Serial.println("dfplayer not found, continuing without audio");
   }
-
-  pinMode(SERVO_ARDUINO_PIN, OUTPUT);
-  delay(10);
 }
 
 // loop() props
@@ -156,7 +151,7 @@ void loop() {
 
   // confirm the score
   // the cheap vibration sensors get stuck in a false positive state:
-  // prevent starting a new pattern or ring bell if in a false positive state
+  // prevent starting a new pattern if in a false positive state
   // essentially only "celebrate" if the frequency of scoring is greater than the PERIOD_WAIT_BETWEEN_SCORES
   // if frequency is greater then that indicates the sensors are false positive
   // the sensors will go to low once another score occurs (knocking them causes them to get unstuck). So wait until low, and then immediately "celebrate".
@@ -192,8 +187,6 @@ void loop() {
   } else {
     startPattern = updateCombo();
   }
-
-  ringBell(_NewScore);
 
   if (_CheckForIdle && !_NewScore) {
     EVERY_N_SECONDS(5) {
@@ -291,26 +284,6 @@ void showFrame() {
     if (_msCounter % NUM_MS_PER_FRAME == 0) {
       // draw the pattern
       FastLED.show();
-    }
-  }
-}
-
-uint8_t _BellSwingLoopCount = 0;
-bool _SwingBell = false;
-
-void ringBell(bool newScore) {
-  if (newScore) {
-    _SwingBell = true;
-  }
-  if (_SwingBell) {
-    digitalWrite(SERVO_ARDUINO_PIN, HIGH);
-    _BellSwingLoopCount++;
-    if (_BellSwingLoopCount > 20) {
-      // reset
-      _BellSwingLoopCount = 0;
-      _SwingBell = false;
-      digitalWrite(SERVO_ARDUINO_PIN, LOW);
-      yield();
     }
   }
 }
